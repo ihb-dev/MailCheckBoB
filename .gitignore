@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Runtime artifacts
+checker.log
+checker.log.*
+.ui_heartbeat
+.engine_heartbeat
+.session_state
+
+# Results (user data)
+results/
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
