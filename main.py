@@ -24,10 +24,14 @@ logging.basicConfig(
 def main():
     from PyQt6.QtWidgets import QApplication
     from PyQt6.QtGui import QFont
+    from ui.styles import apply_dark_palette, ULTRA_STYLESHEET
 
     os.environ.setdefault("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 
     app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    apply_dark_palette(app)
+    app.setStyleSheet(ULTRA_STYLESHEET)
     app.setApplicationName("Ultimate Mail Checker Pro")
     app.setApplicationVersion("3.0.0")
 
@@ -41,13 +45,15 @@ def main():
     window.show()
 
     ret = app.exec()
-    
+
     # Cleanup heartbeats on exit
     for f in [".ui_heartbeat", ".engine_heartbeat", ".session_state"]:
-        if os.path.exists(f) and f != ".session_state": # Keep session state for next run if needed
-             try: os.remove(f)
-             except: pass
-             
+        if os.path.exists(f) and f != ".session_state":  # Keep session state for next run if needed
+            try:
+                os.remove(f)
+            except Exception:
+                pass
+
     sys.exit(ret)
 
 
